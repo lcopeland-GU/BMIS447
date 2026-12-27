@@ -1,0 +1,4 @@
+/* Slide viewer */
+.deck{margin:0 0 2.5em}.deck .view{border:1px solid var(--line);background:#fff}.deck img{display:block;width:100%;height:auto}.deck img[hidden]{display:none}
+.deck .bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px;font-weight:600}.deck [data-full]{margin-left:auto}
+@media(max-width:600px){.deck [data-full]{margin-left:0}}
