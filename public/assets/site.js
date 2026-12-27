@@ -10,19 +10,21 @@ document.addEventListener('keydown', e => {
   if (m) { m.open = false; m.querySelector('summary').focus(); }
 });
 
-// ---------- Next class: highlights the first row whose data-date (YYYY-MM-DD) has not passed ----------
+// ---------- Next class: shows the first class whose date (in Spokane) has not passed ----------
+// To open a class, change its last cell from Coming soon to a link. This box picks it up.
 document.querySelectorAll('[data-next]').forEach(box => {
-  const n = new Date();
-  const today = [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
-  const row = [...document.querySelectorAll('tr[data-date]')].find(r => r.dataset.date && r.dataset.date >= today);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const row = [...document.querySelectorAll('tr[data-date]')].find(r => r.dataset.date >= today);
+  const put = (k, v) => { $(box, `[data-${k}]`).textContent = v; };
   if (!row) {
-    $(box, '[data-when]').textContent = $(box, '[data-topic]').textContent = 'This semester has ended';
+    put('when', 'Done'); put('time', 'Spring 2027'); put('topic', 'This semester has ended'); put('obj', 'Thank you for a great class.'); put('mat', '');
     return;
   }
   row.classList.add('next');
-  const [y, m, d] = row.dataset.date.split('-').map(Number);
-  $(box, '[data-when]').textContent = new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-  $(box, '[data-topic]').textContent = row.cells[2].textContent;
+  put('when', row.cells[1].textContent); put('topic', row.cells[2].textContent); put('obj', row.cells[3].textContent);
+  const link = row.querySelector('a');
+  put('mat', link ? '' : 'Class materials: coming soon');
+  if (link) { const a = link.cloneNode(); a.textContent = 'Open class materials'; $(box, '[data-mat]').append(a); }
 });
 
 // ---------- Next-word demo ----------
@@ -107,7 +109,7 @@ const bell = (mid, spread) => Math.min(99, Math.max(1, Math.round(mid + spread *
 const INVOICES = Array.from({ length: 200 }, (_, i) => i < 24 ? { bad: true, score: bell(68, 38) } : { bad: false, score: bell(33, 40) });
 document.querySelectorAll('[data-demo=flags]').forEach(el => {
   el.innerHTML = `<h3>Where should the alarm go off?</h3>
-  <p>An AI tool scores 200 invoices for fraud risk. Orange dots are the 24 that really are fraud. Move the line and see who gets stopped.</p>
+  <p>An AI tool scores 200 invoices for fraud risk. Navy dots are the 24 that really are fraud, and grey dots are honest. Filled dots get stopped. Move the line and see who that is.</p>
   <svg class="dots" viewBox="0 0 800 180" role="img" aria-label="200 invoices arranged by risk score from 0 to 100"></svg>
   <div style="display:flex;justify-content:space-between;margin-bottom:14px"><span>Low risk score</span><span>High risk score</span></div>
   <label>Flag any invoice scoring <span data-s></span> or more<input type="range" min="1" max="100" data-t></label>
@@ -125,8 +127,8 @@ document.querySelectorAll('[data-demo=flags]').forEach(el => {
     f('s').textContent = t; f('hit').textContent = c.hit; f('miss').textContent = c.miss; f('false').textContent = c.wrong; f('cost').textContent = money(c.cost);
     $(el, 'svg').innerHTML = [...INVOICES].sort((a, b) => a.bad - b.bad).map(x => {
       const b = Math.floor(x.score / 2), y = 172 - 11 * (high[b] = (high[b] || 0) + 1);
-      return `<circle cx="${b * 16 + 8}" cy="${y + 8}" r="5" fill="${x.bad ? '#c2542d' : '#4a2545'}" opacity="${x.score >= t ? 1 : .35}"/>`;
-    }).join('') + `<path d="M0 177H800" stroke="#55505a"/><path d="M${t * 8} 0V177" stroke="#2a1a28" stroke-width="3"/>`;
+      return `<circle cx="${b * 16 + 8}" cy="${y + 8}" r="4.5" stroke-width="1.5" stroke="${x.bad ? '#14284b' : '#98a2b0'}" fill="${x.score < t ? '#fff' : x.bad ? '#14284b' : '#98a2b0'}"/>`;
+    }).join('') + `<path d="M0 177H800" stroke="#545c69"/><path d="M${t * 8} 0V177" stroke="#14213a" stroke-width="3"/>`;
   };
   const reset = () => { f('t').value = 50; f('rc').value = 25; f('mc').value = 900; show(); };
   el.addEventListener('input', show);
