@@ -2,6 +2,14 @@
 const $ = (root, sel) => root.querySelector(sel);
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 
+// ---------- Tab menus: only one open at a time; close on a choice, a click elsewhere or Escape ----------
+const closeMenus = keep => document.querySelectorAll('.menu[open]').forEach(m => { if (m !== keep) m.open = false; });
+document.addEventListener('click', e => closeMenus(e.target.closest('.menu a') ? null : e.target.closest('.menu')));
+document.addEventListener('keydown', e => {
+  const m = e.key === 'Escape' && document.querySelector('.menu[open]');
+  if (m) { m.open = false; m.querySelector('summary').focus(); }
+});
+
 // ---------- Next class: highlights the first row whose data-date (YYYY-MM-DD) has not passed ----------
 document.querySelectorAll('[data-next]').forEach(box => {
   const n = new Date();
