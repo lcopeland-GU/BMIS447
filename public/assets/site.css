@@ -48,7 +48,7 @@ tr.off td{color:var(--neutral);font-style:italic}tr:target,tr.next{background:va
 .res>div{display:flex;flex-direction:column}.res p{margin:0 0 12px}.res a{font-weight:700;margin-top:auto;overflow-wrap:anywhere;font-size:16px}
 .cls td:nth-child(2),.cls td:nth-child(n+5){white-space:nowrap}.cls td:nth-child(2),.cls td:nth-child(3){font-weight:600}.cls td i{display:none}
 .cls .off td{background:#f5f6f8;font-style:normal;color:var(--ink);white-space:normal}.cls .off td:nth-child(2){white-space:nowrap}tr.next{display:table-row}.cls .next td,.cls tr:target td{background:var(--tint)}
-.g2,.g3{display:grid;gap:28px 52px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2 p,.g3 p{margin:0}
+.g2,.g3{display:grid;gap:28px 52px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2 p,.g3 p{margin:0}.g3 p+h3{margin-top:28px}
 .pol{list-style:none;padding:0;gap:12px 52px;max-width:none}
 .out{display:grid;grid-template-columns:320px minmax(0,1fr);border-top:2px solid var(--main);padding:14px 0}.out ul{list-style:none;padding:0;margin:0;max-width:none}.out li{display:flex;gap:16px}.out b{flex:0 0 42px}
 .stack td:first-child,td[data-l=Materials],td[data-l=Date]{white-space:nowrap}
