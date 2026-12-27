@@ -15,7 +15,10 @@ document.querySelectorAll('[data-next]').forEach(box => {
   const n = new Date();
   const today = [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
   const row = [...document.querySelectorAll('tr[data-date]')].find(r => r.dataset.date && r.dataset.date >= today);
-  if (!row) return;
+  if (!row) {
+    $(box, '[data-when]').textContent = $(box, '[data-topic]').textContent = 'This semester has ended';
+    return;
+  }
   row.classList.add('next');
   const [y, m, d] = row.dataset.date.split('-').map(Number);
   $(box, '[data-when]').textContent = new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
