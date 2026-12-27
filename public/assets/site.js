@@ -21,9 +21,10 @@ document.querySelectorAll('[data-next]').forEach(box => {
     return;
   }
   row.classList.add('next');
+  if (row.dataset.time) put('time', row.dataset.time);
   put('when', row.cells[1].textContent); put('topic', row.cells[2].textContent); put('obj', row.cells[3].textContent);
   const link = row.querySelector('a');
-  put('mat', link ? '' : 'Class materials: coming soon');
+  put('mat', link || row.dataset.time ? '' : 'Class materials: coming soon');
   if (link) { const a = link.cloneNode(); a.textContent = 'Open class materials'; $(box, '[data-mat]').append(a); }
 });
 
