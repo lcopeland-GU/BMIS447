@@ -169,57 +169,6 @@ document.querySelectorAll('[data-demo=fit]').forEach(el => {
   set(TASKS['Draft a job ad']);
 });
 
-// ---------- Careers: pay and outlook from the U.S. Bureau of Labor Statistics, read December 2026 ----------
-const JOBS = [
-  ['Accountant or auditor', 83680, 5, 'Accounting', 'Check that financial records are accurate, find risks and explain what the numbers mean.', 'Which entries should a person look at first, and how do we prove the AI did not miss one?'],
-  ['Financial analyst', 103570, 7, 'Finance', 'Study companies and trends, judge value and recommend where money should go.', 'Can I trace every number in this AI summary back to a filing?'],
-  ['Market research analyst', 78760, 7, 'Marketing', 'Learn what customers want, measure what works and present the findings.', 'Is this AI-written customer insight based on real customers?'],
-  ['Logistician', 82320, 18, 'Operations', 'Move products from supplier to customer, and forecast supply and demand.', 'What happens to our plan on the day the forecast is wrong?'],
-  ['Human resources specialist', 75940, 6, 'HR', 'Recruit, interview and place people, and help new hires get started.', 'Would we be comfortable telling an applicant how this tool was used?'],
-  ['Compliance officer', 80730, 4, 'Law', 'Track laws and rules, train people and look into possible violations.', 'Who is responsible when an AI tool gets this wrong?'],
-  ['Management analyst', 101860, 10, 'Consulting', 'Study how an organization works, then recommend a better way.', 'Is AI the right fix, or is the process itself the problem?'],
-  ['Computer systems analyst', 105850, 8, 'Technology', 'Match technology to what the organization needs, weigh costs and help people use it.', 'How will this tool connect to the systems and data we already have?']
-];
-const QUIZ = [
-  ['Which would you rather untangle?', ['A total that does not add up', [0, 1]], ['A shipment that never arrived', [3, 6]], ['A team that is not getting along', [4, 6]], ['A tool nobody can figure out', [7, 2]]],
-  ['Pick a question to spend an afternoon on.', ['Is this company worth its price?', [1, 0]], ['Why do people choose that brand?', [2, 4]], ['Is this allowed?', [5, 0]], ['Could this take half as long?', [3, 6, 7]]],
-  ['In a group project, you usually', ['Check the details', [0, 5]], ['Talk to people', [4, 2]], ['Plan the steps', [3, 7]], ['Pull the story together', [6, 1]]],
-  ['A new AI tool shows up at work. Your first thought is', ['What are the risks?', [5, 0]], ['How would people react?', [4, 2]], ['What does it connect to?', [7, 3]], ['What is it worth to us?', [1, 6]]],
-  ['What would make you proud?', ['People trust my work', [0, 5]], ['Someone got the right job', [4]], ['The whole system runs better', [7, 3, 6]], ['A big bet paid off', [1, 2]]]
-];
-document.querySelectorAll('[data-demo=jobs]').forEach(el => {
-  el.innerHTML = `<div>${JOBS.map((j, i) => `<button data-j="${i}">${j[0]}</button>`).join('')}</div><div aria-live="polite" id="job-detail"></div>`;
-  const show = i => {
-    const [name, pay, grow, area, does, ask] = JOBS[i];
-    $(el, '#job-detail').innerHTML = `<h3 style="margin-top:0;font-size:28px">${name}</h3><p>Closest class module: ${area}</p><div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px"><p><span class="big">${money(pay)}</span><br>median pay, May 2025</p><p><span class="big">${grow}%</span><br>projected job growth, 2025 to 2035</p></div><p><b>The work.</b> ${does}</p><p><b>An AI question you might face.</b> ${ask}</p>`;
-    el.querySelectorAll('[data-j]').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-  };
-  el.addEventListener('click', e => { if (e.target.dataset.j) show(+e.target.dataset.j); });
-  document.addEventListener('show-job', e => { show(e.detail); el.scrollIntoView({ block: 'center' }); });
-  show(0);
-});
-document.querySelectorAll('[data-demo=quiz]').forEach(el => {
-  let picks = [];
-  const show = () => {
-    if (picks.length < QUIZ.length) {
-      const [q, ...a] = QUIZ[picks.length];
-      el.innerHTML = `<p>Question ${picks.length + 1} of ${QUIZ.length}</p><h3>${q}</h3><div class="row">${a.map((x, i) => `<button data-p="${i}">${x[0]}</button>`).join('')}</div><div class="row"><button data-a="back" ${picks.length ? '' : 'disabled'}>Back</button></div>`;
-      return;
-    }
-    const score = JOBS.map(() => 0);
-    picks.forEach((p, q) => QUIZ[q][p + 1][1].forEach((j, rank) => score[j] += rank ? 1 : 2));
-    const top = score.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
-    el.innerHTML = `<p>You might like</p><p class="big">${JOBS[top[0]][0]}</p><p style="margin-top:14px">Also worth a look:</p><div class="row">${top.map((j, n) => `<button ${n ? '' : 'class="go"'} data-see="${j}">${n ? JOBS[j][0] : 'See this job'}</button>`).join('')}</div><div class="row"><button data-a="back">Back</button><button data-a="reset">Start over</button></div>`;
-  };
-  el.addEventListener('click', e => {
-    const d = e.target.dataset;
-    if (d.see) return document.dispatchEvent(new CustomEvent('show-job', { detail: +d.see }));
-    if (d.p) picks.push(+d.p); else if (d.a === 'back') picks.pop(); else if (d.a === 'reset') picks = []; else return;
-    show();
-  });
-  show();
-});
-
 // ---------- Resume line ----------
 document.querySelectorAll('[data-demo=resume]').forEach(el => {
   const F = [['did', 'What did you do?', 'Tested an AI workflow for sorting customer emails'], ['how', 'How did you check it?', 'compared 100 results against human answers'], ['so', 'What came of it?', 'recommended where a person should stay in the loop']];
